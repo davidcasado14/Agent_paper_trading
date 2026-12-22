@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agente IA Paper Trading</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Agente IA Paper Trading</h1>
+      <p id="statusLine">Cargando estado...</p>
+    </div>
+    <div class="actions">
+      <select id="agentSelect" aria-label="Seleccionar agente"></select>
+      <button id="runNow">Ejecutar ahora</button>
+      <button id="toggleAgent">Pausar agente</button>
+      <button id="resetAccount" class="danger">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="agentCompare" id="agentCompare" aria-label="Comparativa de agentes"></section>
+
+    <section class="metrics" aria-label="Resumen">
+      <article><span>Cash</span><strong id="cash">-</strong></article>
+      <article><span>Cartera</span><strong id="positionsValue">-</strong></article>
+      <article><span>Equity total</span><strong id="totalEquity">-</strong></article>
+      <article><span>P/L total</span><strong id="totalPnl">-</strong></article>
+    </section>
+
+    <section class="grid two">
+      <div class="panel positions-panel">
+        <div class="panelHeader">
+          <h2>Posiciones abiertas</h2>
+          <span id="positionsCount" class="pill">0</span>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr><th>Activo</th><th>Cantidad</th><th>Precio</th><th>Objetivo</th><th>Valor</th><th>P/L</th></tr>
+            </thead>
+            <tbody id="positionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelHeader">
+          <h2>Precios vigilados</h2>
+          <span id="watchCount" class="pill">0</span>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr><th>Ticker</th><th>Precio</th><th>Divisa</th><th>Dia</th><th>Fuente</th></tr>
+            </thead>
+            <tbody id="pricesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panelHeader">
+        <h2>Ultimas decisiones del agente</h2>
+        <span id="strategyPill" class="pill">estrategia</span>
+      </div>
+      <div id="decisionList" class="decisionList"></div>
+    </section>
+
+    <section class="grid two">
+      <div class="panel">
+        <div class="panelHeader"><h2>Operaciones</h2></div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr><th>Fecha</th><th>Activo</th><th>Lado</th><th>Valor</th><th>P/L</th></tr>
+            </thead>
+            <tbody id="tradesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelHeader"><h2>Curva de equity</h2></div>
+        <canvas id="equityChart" width="640" height="260"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="cloud-config.js?v=20261222"></script>
+  <script src="app.js?v=20261222-objetivo"></script>
+</body>
+</html>

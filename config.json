@@ -1,0 +1,252 @@
+{
+  "base_currency": "EUR",
+  "starting_cash_eur": 1000.0,
+  "poll_interval_seconds": 300,
+  "agent_enabled": true,
+  "dashboard_runs_agents": false,
+  "agents": {
+    "conservative": {
+      "name": "Conservador",
+      "mode": "fundamental",
+      "enabled": true,
+      "starting_cash_eur": 1000.0,
+      "poll_interval_seconds": 300,
+      "seed_symbols": [],
+      "description": "Agente basado en valoracion fundamental, reglas S5/S6 y control de riesgo moderado."
+    },
+    "short_term": {
+      "name": "Short term agresivo",
+      "mode": "short_term",
+      "enabled": true,
+      "starting_cash_eur": 1000.0,
+      "poll_interval_seconds": 60,
+      "seed_symbols": [
+        "NVDA",
+        "AMD",
+        "TSLA",
+        "META",
+        "AAPL"
+      ],
+      "risk": {
+        "max_position_pct": 0.18,
+        "min_cash_reserve_eur": 75.0,
+        "trade_fraction_of_available_cash": 0.18,
+        "stop_loss_pct": -1.8,
+        "take_profit_pct": 2.5,
+        "min_trade_eur": 20.0,
+        "max_open_positions": 12
+      },
+      "strategy": {
+        "buy_score": 70,
+        "sell_score": 56,
+        "max_intraday_volatility_pct": 7.0,
+        "panic_volatility_pct": 12.0
+      },
+      "description": "Agente tecnico de corto plazo. No usa las slides; busca momentum, breakout y rotacion rapida con mucho mas riesgo."
+    }
+  },
+  "market_data": {
+    "provider": "yahoo_chart",
+    "use_demo_on_error": true,
+    "use_demo_for_trading": false,
+    "refresh_positions_on_state": true,
+    "position_price_refresh_seconds": 60,
+    "request_timeout_seconds": 8,
+    "fx_rates_to_eur": {
+      "EUR": 1.0,
+      "USD": 0.92,
+      "GBP": 1.17,
+      "CHF": 1.03,
+      "JPY": 0.0058
+    },
+    "allow_insecure_ssl_fallback": true
+  },
+  "risk": {
+    "max_position_pct": 0.25,
+    "min_cash_reserve_eur": 50.0,
+    "trade_fraction_of_available_cash": 0.35,
+    "stop_loss_pct": -8.0,
+    "take_profit_pct": 18.0,
+    "min_trade_eur": 25.0,
+    "max_open_positions": 6
+  },
+  "strategy": {
+    "buy_score": 70,
+    "sell_score": 42,
+    "buy_upside_pct": 25.0,
+    "hold_upside_pct": 10.0,
+    "max_volatility_pct": 8.0,
+    "require_positive_momentum_for_buy": false
+  },
+  "fundamentals": {
+    "provider": "public_filings",
+    "fmp_api_key_env": "FMP_API_KEY",
+    "fmp_api_key": "",
+    "fmp_base_url": "https://financialmodelingprep.com/stable",
+    "sec_user_agent": "paper-trading-agent local educational project contact@example.com",
+    "sec_default_wacc_pct": 10.0,
+    "esef_default_wacc_pct": 10.0,
+    "sec_terminal_growth_pct": 2.5,
+    "usd_to_eur": 0.92,
+    "allow_insecure_ssl_fallback": true,
+    "request_timeout_seconds": 12,
+    "cache_hours": 24,
+    "max_refreshes_per_cycle": 10,
+    "europe_lei_map": {
+      "ASML.AS": "724500Y6DUVHQD6OXN27",
+      "SAP.DE": "529900D6BF99LW9R2E68",
+      "SIE.DE": "W38RGI023J3WT1HWRP32",
+      "AIR.PA": "MINO79WLOO247M1IL051",
+      "OR.PA": "529900JI1GG6F7RKVI53",
+      "RMS.PA": "969500Y4IJGHJE2MTJ13",
+      "SAN.PA": "549300E9PC51EN656011",
+      "BNP.PA": "R0MUWSFPU8MPRO8K5P83",
+      "TTE.PA": "529900S21EQ1BO4ESM68",
+      "SU.PA": "969500A1YF1XUYYXS284",
+      "ITX.MC": "549300TTCXZOGZM2EY83",
+      "SAN.MC": "7245000NHIQTPK869X55",
+      "AMS.MC": "9598004A3FTY3TEHHN09",
+      "CABK.MC": "815600C05FEE606C6309",
+      "AENA.MC": "959800R7QMXKF0NFMT29",
+      "CLNX.MC": "5493008T4YG3AQUI7P67",
+      "IAG.MC": "959800TZHQRUSH1ESL13",
+      "ENG.MC": "213800OU3FQKGM4M2U23",
+      "ELE.MC": "549300LHK07F2CHV4X31",
+      "NTGY.MC": "TL2N6M87CW970S5SV098"
+    }
+  },
+  "watchlist": [],
+  "company_assumptions": {
+    "MSFT": {
+      "name": "Microsoft",
+      "moat": "significant",
+      "source_note": "Sin valoracion precargada: el agente solo comprara si los datos dinamicos/supuestos editados justifican la entrada."
+    },
+    "AAPL": {
+      "name": "Apple",
+      "moat": "significant"
+    },
+    "NVDA": {
+      "name": "NVIDIA",
+      "moat": "significant"
+    },
+    "GOOGL": {
+      "name": "Alphabet",
+      "moat": "significant"
+    },
+    "AMZN": {
+      "name": "Amazon",
+      "moat": "significant"
+    },
+    "ASML.AS": {
+      "name": "ASML",
+      "moat": "significant"
+    },
+    "SAN.MC": {
+      "name": "Banco Santander",
+      "moat": "moderate"
+    },
+    "ITX.MC": {
+      "name": "Inditex",
+      "moat": "significant"
+    }
+  },
+  "dynamic_universe": {
+    "enabled": true,
+    "max_symbols_per_cycle": 35,
+    "max_rotating_symbols": 28,
+    "max_news_symbols": 12,
+    "include_legacy_watchlist": false,
+    "news_enabled": true,
+    "seed_symbols": [],
+    "broad_universe": [
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "GOOGL",
+      "AMZN",
+      "META",
+      "TSLA",
+      "AVGO",
+      "BRK-B",
+      "JPM",
+      "LLY",
+      "V",
+      "MA",
+      "UNH",
+      "XOM",
+      "COST",
+      "WMT",
+      "NFLX",
+      "PG",
+      "JNJ",
+      "HD",
+      "ABBV",
+      "BAC",
+      "KO",
+      "ORCL",
+      "CRM",
+      "AMD",
+      "ADBE",
+      "CSCO",
+      "PEP",
+      "TMO",
+      "MCD",
+      "GE",
+      "ABT",
+      "MRK",
+      "QCOM",
+      "IBM",
+      "TXN",
+      "INTU",
+      "AMAT",
+      "NOW",
+      "UBER",
+      "DIS",
+      "CAT",
+      "VZ",
+      "PFE",
+      "SPGI",
+      "NEE",
+      "RTX",
+      "GS",
+      "NKE",
+      "SHOP",
+      "ASML.AS",
+      "SAP.DE",
+      "SIE.DE",
+      "AIR.PA",
+      "MC.PA",
+      "OR.PA",
+      "RMS.PA",
+      "SAN.PA",
+      "BNP.PA",
+      "TTE.PA",
+      "AI.PA",
+      "SU.PA",
+      "IBE.MC",
+      "ITX.MC",
+      "SAN.MC",
+      "BBVA.MC",
+      "REP.MC",
+      "TEF.MC",
+      "AMS.MC",
+      "CABK.MC",
+      "FER.MC",
+      "AENA.MC",
+      "CLNX.MC",
+      "IAG.MC",
+      "ANA.MC",
+      "ENG.MC",
+      "ELE.MC",
+      "NTGY.MC"
+    ],
+    "news_rss_urls": [
+      "https://finance.yahoo.com/news/rssindex",
+      "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL,MSFT,NVDA,GOOGL,AMZN,META,TSLA&region=US&lang=en-US",
+      "https://news.google.com/rss/search?q=stock%20market%20earnings%20when:1d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=bolsa%20acciones%20resultados%20empresas%20when:1d&hl=es&gl=ES&ceid=ES:es"
+    ],
+    "news_aliases": {}
+  }
+}
