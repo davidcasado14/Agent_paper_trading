@@ -25,8 +25,11 @@ def run_due(agent_id, interval_seconds):
 
 
 def main():
-    if not os.environ.get("SUPABASE_URL") or not os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
-        raise SystemExit("Configura SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY en GitHub Secrets")
+    if not os.environ.get("SUPABASE_URL") or not (
+        os.environ.get("SUPABASE_SECRET_KEY")
+        or os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    ):
+        raise SystemExit("Configura SUPABASE_URL y la Secret key de Supabase en GitHub Secrets")
 
     state = state_sync.fetch_state() or state_sync.load_seed()
     if state:

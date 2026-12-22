@@ -35,7 +35,6 @@ async function api(path, options = {}) {
     const res = await fetch(`${cloud.supabaseUrl.replace(/\/$/, '')}/rest/v1/paper_trading_state?${query}`, {
       headers: {
         apikey: cloud.supabaseAnonKey,
-        Authorization: `Bearer ${cloud.supabaseAnonKey}`,
       },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

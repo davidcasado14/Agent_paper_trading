@@ -40,15 +40,22 @@ def _supabase_url():
 
 
 def _headers():
-    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    key = (
+        os.environ.get("SUPABASE_SECRET_KEY")
+        or os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+    ).strip()
     if not key:
-        raise RuntimeError("Falta SUPABASE_SERVICE_ROLE_KEY")
-    return {
+        raise RuntimeError("Falta SUPABASE_SECRET_KEY o SUPABASE_SERVICE_ROLE_KEY")
+    headers = {
         "apikey": key,
-        "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
         "Prefer": "resolution=merge-duplicates,return=minimal",
     }
+    # Legacy JWT keys require Authorization. New sb_secret_* keys must only be
+    # sent as apikey because they are not JWTs.
+    if key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {key}"
+    return headers
 
 
 def _request(method, url, payload=None):

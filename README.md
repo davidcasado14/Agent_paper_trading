@@ -133,7 +133,7 @@ El proyecto incluye workflows para GitHub Actions y GitHub Pages. El workflow de
 Configuracion necesaria:
 
 1. Crea un proyecto gratuito de Supabase y ejecuta `supabase/schema.sql` en el SQL Editor.
-2. En GitHub, crea estos Secrets del repositorio: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` y `SUPABASE_ANON_KEY`.
+2. En GitHub, crea estos Secrets del repositorio: `SUPABASE_URL`, `SUPABASE_SECRET_KEY` y `SUPABASE_ANON_KEY`. En proyectos antiguos también se acepta `SUPABASE_SERVICE_ROLE_KEY` en lugar de `SUPABASE_SECRET_KEY`.
 3. Ejecuta manualmente `Paper trading agents` una primera vez desde la pestaña Actions.
 4. Activa GitHub Pages con la fuente `GitHub Actions` y ejecuta `Publish paper trading dashboard`.
 
